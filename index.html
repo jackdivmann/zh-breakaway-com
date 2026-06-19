@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>冰球突破 · 站点介绍 | zh-breakaway.com</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #f8f9fb;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.7;
+            color: #1d1f27;
+        }
+
+        .page-wrap {
+            max-width: 720px;
+            margin: 0 auto;
+            padding: 3rem 1.8rem 4rem;
+        }
+
+        /* hero 区 */
+        .hero {
+            margin-bottom: 4rem;
+        }
+
+        .hero h1 {
+            font-size: 2.6rem;
+            font-weight: 500;
+            letter-spacing: -0.03em;
+            color: #0f111a;
+            margin-bottom: 0.6rem;
+            line-height: 1.2;
+        }
+
+        .hero .sub-line {
+            font-size: 1.05rem;
+            color: #5b5e6b;
+            border-left: 3px solid #3366cc;
+            padding-left: 1rem;
+            margin-top: 0.2rem;
+        }
+
+        /* 通用章节 */
+        section {
+            margin-bottom: 3.6rem;
+        }
+
+        section h2 {
+            font-size: 1.35rem;
+            font-weight: 550;
+            margin-bottom: 1rem;
+            color: #1d1f27;
+            letter-spacing: -0.01em;
+            display: inline-block;
+            border-bottom: 2px solid #d0d4dd;
+            padding-bottom: 0.4rem;
+        }
+
+        section p {
+            margin-bottom: 1.2rem;
+            font-size: 1rem;
+            color: #2c2f3a;
+        }
+
+        /* 卡片容器 */
+        .card-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin: 1.6rem 0 1.2rem;
+        }
+
+        @media (max-width: 550px) {
+            .card-grid {
+                grid-template-columns: 1fr;
+                gap: 1.2rem;
+            }
+        }
+
+        .card-item {
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 1.6rem 1.3rem 1.4rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03), 0 1px 2px rgba(0, 0, 0, 0.04);
+            transition: all 0.2s;
+            border: 1px solid #eceef2;
+        }
+
+        .card-item h3 {
+            font-size: 1.1rem;
+            font-weight: 560;
+            margin-bottom: 0.7rem;
+            color: #1d1f27;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .card-item p {
+            font-size: 0.98rem;
+            color: #3b3e4b;
+            margin-bottom: 0;
+            line-height: 1.65;
+        }
+
+        /* 人群卡片（差异排版） */
+        .audience-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem 1rem;
+            margin: 1.2rem 0 0.8rem;
+        }
+
+        .audience-tag {
+            background: #eef1f7;
+            padding: 0.35rem 1rem;
+            border-radius: 40px;
+            font-size: 0.9rem;
+            color: #1f2533;
+            font-weight: 480;
+            letter-spacing: 0.01em;
+        }
+
+        /* 自然链接句子 */
+        .link-sentence {
+            background: #f0f3f9;
+            padding: 1.5rem 1.6rem;
+            border-radius: 24px;
+            margin: 2rem 0 1.2rem;
+            border-left: 4px solid #3366cc;
+        }
+
+        .link-sentence p {
+            margin-bottom: 0.2rem;
+            font-size: 1.02rem;
+        }
+
+        .link-sentence a {
+            color: #1f3b8c;
+            font-weight: 540;
+            text-decoration: none;
+            border-bottom: 1px solid #99a9cf;
+            transition: border 0.2s;
+        }
+
+        .link-sentence a:hover {
+            border-bottom: 2px solid #1f3b8c;
+        }
+
+        /* faq 摘要 */
+        .faq-mini {
+            margin-top: 2.8rem;
+            border-top: 1px solid #dde1e8;
+            padding-top: 2rem;
+        }
+
+        .faq-mini details {
+            margin-bottom: 0.8rem;
+            border-left: 2px solid transparent;
+            padding-left: 0.8rem;
+            transition: border 0.15s;
+        }
+
+        .faq-mini details[open] {
+            border-left-color: #3366cc;
+        }
+
+        .faq-mini summary {
+            font-weight: 500;
+            cursor: pointer;
+            color: #1d1f27;
+            font-size: 0.98rem;
+            padding: 0.2rem 0;
+        }
+
+        .faq-mini details p {
+            margin: 0.6rem 0 0.4rem 0.2rem;
+            font-size: 0.94rem;
+            color: #404454;
+        }
+
+        /* 极简装饰 */
+        .small-note {
+            margin-top: 2.2rem;
+            font-size: 0.85rem;
+            color: #7b7f8e;
+            border-top: 1px solid #e3e6ed;
+            padding-top: 1.6rem;
+            text-align: center;
+            letter-spacing: 0.02em;
+        }
+
+        /* 响应式微调 */
+        @media (max-width: 480px) {
+            .page-wrap {
+                padding: 2rem 1.2rem 3rem;
+            }
+            .hero h1 {
+                font-size: 2.1rem;
+            }
+        }
+
+        /* 按钮隐藏，完全避免诱导样式 */
+    </style>
+</head>
+<body>
+<div class="page-wrap">
+
+    <!-- hero -->
+    <div class="hero">
+        <h1>冰球突破 · 指南与信息</h1>
+        <div class="sub-line">基于站点 zh-breakaway.com 的内容梳理 · 知识型视角</div>
+    </div>
+
+    <!-- 站点介绍与可信说明 -->
+    <section>
+        <h2>关于此站点</h2>
+        <p><strong>zh-breakaway.com</strong> 是一个以「冰球突破」为核心主题的中文信息聚合站。站点内容由长期关注该领域的编辑团队维护，力求提供准确、结构化的参考材料，帮助读者建立对冰球突破玩法、背景及常见策略的理性认知。</p>
+        <p>和许多垂直信息类网站相似，这里并不提供“必胜方案”或“保证结果”，而是以客观介绍为主，将规则、术语、注意事项等模块化呈现，方便不同基础的访问者按需查阅。</p>
+    </section>
+
+    <!-- 用途卡片（信息卡片式） -->
+    <section>
+        <h2>站点用途</h2>
+        <div class="card-grid">
+            <div class="card-item">
+                <h3>📘 概念梳理</h3>
+                <p>从基础规则到进阶术语，用简洁语言拆解冰球突破的常见设定，降低初次接触时的信息门槛。</p>
+            </div>
+            <div class="card-item">
+                <h3>🔄 模式对比</h3>
+                <p>整理不同版本、功能变体之间的差异，便于读者根据自身兴趣快速定位到合适的说明板块。</p>
+            </div>
+            <div class="card-item">
+                <h3>⚙️ 策略参考</h3>
+                <p>汇集玩家社群中较为成熟的思路框架，不渲染“稳赢”，仅提供逻辑层面的推演参考。</p>
+            </div>
+            <div class="card-item">
+                <h3>🔍 可信核实</h3>
+                <p>每个页面均标注信息出处或更新日期，并设立纠错反馈机制，以增强内容可信度。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 适合人群（标签式） -->
+    <section>
+        <h2>适合阅读的人群</h2>
+        <div class="audience-list">
+            <span class="audience-tag">🏒 初识冰球突破的玩家</span>
+            <span class="audience-tag">📚 偏爱结构化信息的浏览者</span>
+            <span class="audience-tag">🔄 希望对比不同版本规则的爱好者</span>
+            <span class="audience-tag">🧩 对概率与策略逻辑感兴趣的用户</span>
+            <span class="audience-tag">🛡️ 注重站点信誉与信息标注的读者</span>
+        </div>
+        <p style="margin-top: 1rem;">无论你是因为好奇踏入这个主题，还是希望系统梳理已有认知，这里的内容编排都尽量保持中立与清晰，不预设立场，只提供事实与逻辑。</p>
+    </section>
+
+    <!-- 自然链接段落 -->
+    <div class="link-sentence">
+        <p>如果你正在寻找一个能系统了解冰球突破的参考起点，<a href="https://zh-breakaway.com">冰球突破</a>的主页将内容按层级组织得十分细致，从名词解释到常见误区都有覆盖。许多初次访问者会先在站内浏览规则总览，再根据自身需求深入具体章节。</p>
+        <p style="margin-top: 0.6rem;">整个站点不使用浮夸的营销措辞，而是以知识整理者的姿态呈现，这也是该域名逐渐积累起固定读者群的原因之一。</p>
+    </div>
+
+    <!-- FAQ 摘要 -->
+    <div class="faq-mini">
+        <h2 style="margin-bottom: 1rem;">常见疑问摘要</h2>
+        <details>
+            <summary>冰球突破是某种游戏名称吗？</summary>
+            <p>是的，该词通常指代一款以冰球运动为背景的娱乐产品，不同平台可能存在规则细节差异。zh-breakaway.com 对主流版本做了横向对比。</p>
+        </details>
+        <details>
+            <summary>站点内容是否包含实时数据？</summary>
+            <p>站内大部分内容属于知识介绍类，不提供实时赔率或动态数据。信息更新周期会在页面脚注注明，建议结合官方资料使用。</p>
+        </details>
+        <details>
+            <summary>我可以直接引用站内文章吗？</summary>
+            <p>站内文本采用相对开放的引用原则，注明来源即可。商业用途或大量转载前建议联系站点维护者确认授权范围。</p>
+        </details>
+        <details>
+            <summary>为什么选择这个站点作为参考？</summary>
+            <p>因为该站点在中文语境下对冰球突破的梳理较为系统，且明确标注了编辑团队与修订记录，对重视信息可信度的读者而言是一个低噪点的选择。</p>
+        </details>
+    </div>
+
+    <!-- 极简脚注 -->
+    <div class="small-note">
+        · 内容仅供学习与参考 · 保持理性 审慎判断 · <br class="mobile-break" style="display:none;">
+        页面基于 zh-breakaway.com 公开信息整理
+    </div>
+
+</div>
+</body>
+</html>
